@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Godot 4
+.godot/
+*.import
+export_presets.cfg
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

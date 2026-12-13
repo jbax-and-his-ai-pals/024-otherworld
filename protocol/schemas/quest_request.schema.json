@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cozy OS Quest Request",
+  "type": "object",
+  "required": ["protocol_version", "request_id", "spoke_id", "hook_type", "parameters", "rewards"],
+  "properties": {
+    "protocol_version": { "type": "string", "const": "1.0" },
+    "request_id": { "type": "string", "minLength": 1 },
+    "spoke_id": { "type": "string", "minLength": 1 },
+    "hook_type": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_id": { "type": "string" },
+        "min_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "practice_allowed": { "type": "boolean" },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "count": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "rewards": {
+      "type": "object",
+      "required": ["skill_xp", "town_aether"],
+      "properties": {
+        "skill_xp": { "type": "integer", "minimum": 0 },
+        "town_aether": { "type": "integer", "minimum": 0 },
+        "unlock_flag": { "type": "string" }
+      }
+    }
+  }
+}

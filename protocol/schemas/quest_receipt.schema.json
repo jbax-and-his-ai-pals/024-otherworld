@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cozy OS Quest Receipt",
+  "type": "object",
+  "required": ["protocol_version", "request_id", "spoke_id", "status", "metrics"],
+  "properties": {
+    "protocol_version": { "type": "string", "const": "1.0" },
+    "request_id": { "type": "string", "minLength": 1 },
+    "spoke_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["success", "partial", "failed", "cancelled"]
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["accuracy", "max_streak", "duration_seconds"],
+      "properties": {
+        "accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "max_streak": { "type": "integer", "minimum": 0 },
+        "duration_seconds": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
